@@ -33,6 +33,14 @@ export function Hero() {
         {profile.tagline}
       </p>
 
+      <p data-intro="fade" style={i(1)} className="mt-4 max-w-[54ch] text-[length:var(--text-small)] text-mute">
+        Contributor to{" "}
+        <Link href="/open-source" className="link text-ink">
+          x402
+        </Link>
+        , the open HTTP payments protocol, with two merged pull requests.
+      </p>
+
       <div data-intro="fade" style={i(2)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
         <MagneticButton>
           <Link href="#work" className="btn btn-fill">
