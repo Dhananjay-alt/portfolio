@@ -3,6 +3,7 @@ import { syncspace } from "./syncspace";
 import { paygent } from "./paygent";
 import { luxauth } from "./luxauth";
 import { repoAnalyzer } from "./repo-analyzer";
+import { onleash } from "./onleash";
 
 /** Derive a flat, de-duplicated tech list from the grouped stack. */
 function withAllTech(project: Project): Project {
@@ -11,7 +12,7 @@ function withAllTech(project: Project): Project {
 }
 
 /** Validate at module load so malformed content fails fast, not at render. */
-const raw: Project[] = [syncspace, paygent, luxauth, repoAnalyzer].map((p) =>
+const raw: Project[] = [onleash, syncspace, paygent, luxauth, repoAnalyzer].map((p) =>
   withAllTech(projectSchema.parse(p)),
 );
 

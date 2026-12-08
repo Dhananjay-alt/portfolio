@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageShell, ComingSoon } from "@/components/site/page-shell";
 import { getGitHubData } from "@/lib/github";
 import { profile } from "@/content/profile";
+import { contributions } from "@/content/contributions";
 
 export const metadata: Metadata = {
   title: "Open Source",
@@ -17,8 +18,38 @@ export default async function OpenSourcePage() {
   return (
     <PageShell
       title="Contributions, in public."
-      description="Live from the GitHub API — pinned repos, stars, and the languages I work in most, refreshed hourly."
+      description="Pull requests merged into other people's projects, then my own repositories from the GitHub API."
     >
+      <section aria-labelledby="upstream-heading" className="mt-12">
+        <h2 id="upstream-heading" className="text-h3">
+          Merged upstream
+        </h2>
+        <ul className="mt-6 border-b border-line">
+          {contributions.map((c) => (
+            <li key={c.repo} className="grid gap-x-6 gap-y-3 border-t border-line py-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <div>
+                <a href={c.repoUrl} target="_blank" rel="noreferrer noopener" className="tap link font-medium">
+                  {c.repo}
+                </a>
+                <p className="mt-2 text-[length:var(--text-small)] text-mute">{c.about}</p>
+              </div>
+              <ul className="space-y-3">
+                {c.prs.map((pr) => (
+                  <li key={pr.url} className="flex items-baseline justify-between gap-4">
+                    <a href={pr.url} target="_blank" rel="noreferrer noopener" className="tap link">
+                      {pr.title}
+                    </a>
+                    <time dateTime={pr.merged} className="label tabular shrink-0">
+                      {new Date(pr.merged).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {!data ? (
         <div className="rule mt-12 pt-8">
           <p className="text-muted-foreground">
@@ -28,14 +59,7 @@ export default async function OpenSourcePage() {
           <ComingSoon phase="Phase 2 (awaiting GitHub handle)" />
         </div>
       ) : (
-        <div className="mt-10 space-y-10">
-          {/* Stats */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <Stat label="Public repos" value={data.publicRepos} />
-            <Stat label="Total stars" value={data.totalStars} />
-            <Stat label="Followers" value={data.followers} />
-            <Stat label="Top language" value={data.topLanguages[0]?.name ?? "—"} />
-          </div>
+        <div className="mt-16 space-y-10">
 
           {/* Languages */}
           {data.topLanguages.length > 0 && (
@@ -97,14 +121,5 @@ export default async function OpenSourcePage() {
         </div>
       )}
     </PageShell>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rule pt-4">
-      <p className="text-h3 tabular font-display">{value}</p>
-      <p className="label mt-2">{label}</p>
-    </div>
   );
 }

@@ -11,6 +11,25 @@ export type ExperienceEntry = {
 /** Reverse-chronological timeline, from Dhananjay's résumé. */
 export const experience: ExperienceEntry[] = [
   {
+    title: "Onleash: identity and access for AI agents",
+    org: "ETHGlobal, Agentic Markets",
+    period: "Dec 2026",
+    kind: "Hackathon",
+    description:
+      "Co-built an access layer where agents get an ENS identity and a scoped, revocable connection per app, with Bloxchain-governed on-chain receipts. Top contributor, with 26 merged pull requests across the API, receiving portal and web app.",
+    highlights: ["ENSv2", "ERC-8004", "Bloxchain", "Fastify + Postgres"],
+    href: "/work/onleash",
+  },
+  {
+    title: "Open-source contributor, x402",
+    org: "x402 Foundation",
+    period: "Nov–Dec 2026",
+    kind: "Project",
+    description:
+      "Two merged pull requests in the open HTTP payments protocol: Go tests for the additive settlement enrichment policy, and Python tests for SVM instruction-layout edge cases.",
+    highlights: ["Go", "Python", "Solana (SVM)", "Payments"],
+  },
+  {
     title: "Operations Team",
     org: "Esports IITR",
     period: "Nov 2024 — Present",

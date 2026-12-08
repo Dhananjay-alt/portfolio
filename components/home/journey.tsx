@@ -20,7 +20,7 @@ const ERAS = [
   {
     year: "2026",
     title: "Multiplayer & agents",
-    body: "SyncSpace's CRDT workspace, Paygent's ENS prize at HackMoney, and an AST graph analyzer powered by Groq.",
+    body: "SyncSpace's CRDT workspace, Paygent's ENS prize at HackMoney, Onleash for agent access, and merged pull requests in x402.",
   },
 ];
 

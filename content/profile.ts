@@ -18,7 +18,7 @@ export const profile = {
   bio: [
     "I'm a full-stack and Web3 engineer studying at IIT Roorkee, more at home in a codebase than a foundry.",
     "I build end-to-end products: realtime collaborative apps backed by CRDTs, on-chain protocols with Solidity and Foundry, and AI-powered developer tooling.",
-    "Multiple ETHGlobal builds — including an ENS partner-prize win at HackMoney — plus open-source work on Rust and Ethereum tooling.",
+    "Multiple ETHGlobal builds, including an ENS partner-prize win at HackMoney and Onleash, an access layer for AI agents. I also contribute upstream, with merged pull requests in the x402 payments protocol.",
   ],
   stack: {
     frontend: ["TypeScript", "JavaScript", "React", "Next.js", "TailwindCSS"],
@@ -34,7 +34,8 @@ export const profile = {
   highlights: [
     "Multiple ETHGlobal builds, incl. an ENS partner-prize win at HackMoney",
     "Solo and team full-stack products shipped end to end",
-    "Open-source contribution (Rust / Ethereum tooling)",
+    "Merged pull requests in x402, the open HTTP payments protocol",
+    "Top contributor to Onleash: agent identity and access on ENS",
   ],
   // From résumé. Swap to a personal address here if you prefer a durable one.
   email: "dhananjay_h@mt.iitr.ac.in",
