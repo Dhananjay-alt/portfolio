@@ -10,11 +10,11 @@ import {
 import { projectSchema } from "@/types/project";
 
 describe("projects content", () => {
-  it("loads exactly the five featured projects", () => {
+  it("loads exactly the seven featured projects", () => {
     const projects = getAllProjects();
-    expect(projects).toHaveLength(5);
+    expect(projects).toHaveLength(7);
     expect(getProjectSlugs()).toEqual(
-      expect.arrayContaining(["onleash", "syncspace", "paygent", "luxauth", "repo-analyzer"]),
+      expect.arrayContaining(["onleash", "anonscope", "syncspace", "ghostcommits", "paygent", "luxauth", "repo-analyzer"]),
     );
   });
 
@@ -40,13 +40,13 @@ describe("projects content", () => {
   });
 
   it("all featured projects are marked featured", () => {
-    expect(getFeaturedProjects()).toHaveLength(5);
+    expect(getFeaturedProjects()).toHaveLength(7);
   });
 
   it("adjacent project wraps around", () => {
     // repo-analyzer is last (priority 4) -> next wraps to onleash
     expect(getAdjacentProject("repo-analyzer").slug).toBe("onleash");
-    expect(getAdjacentProject("onleash").slug).toBe("syncspace");
+    expect(getAdjacentProject("onleash").slug).toBe("anonscope");
   });
 
   it("collects categories used across projects", () => {

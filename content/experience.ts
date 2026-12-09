@@ -21,6 +21,26 @@ export const experience: ExperienceEntry[] = [
     href: "/work/onleash",
   },
   {
+    title: "AnonScope: an observatory for Anon-RPC",
+    org: "ETHGlobal Mumbai",
+    period: "Nov 2026",
+    kind: "Hackathon",
+    description:
+      "Built solo for the Ethereum Foundation's Anon-RPC track: a live observatory that runs an hourly experiment suite through tor-js, Nym and Nox and publishes whether an RPC provider can still link a user's wallets.",
+    highlights: ["TypeScript", "Hono", "Playwright", "Fly.io"],
+    href: "/work/anonscope",
+  },
+  {
+    title: "GhostCommits: pseudonymous contributions, shielded rewards",
+    org: "Zcash, Free Society Hackathon",
+    period: "Nov 2026",
+    kind: "Hackathon",
+    description:
+      "Built with Samarth: contribute to open source under an identity you choose and receive a shielded Zcash testnet reward for merged work. I redesigned the frontend and made its 3D and 2D launch ads entirely in code.",
+    highlights: ["Zcash", "Node.js", "GitHub App", "Remotion"],
+    href: "/work/ghostcommits",
+  },
+  {
     title: "Open-source contributor, x402",
     org: "x402 Foundation",
     period: "Nov–Dec 2026",
