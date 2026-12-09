@@ -2,7 +2,7 @@
 
 My personal site: selected work, case studies, experience and open-source contributions.
 
-**Live:** https://portfolio-ten-iota-iuzcp08354.vercel.app
+**Live:** www.dhananjayh.me
 
 Built with Next.js 16, React 19, Tailwind v4 and GSAP. All content lives in typed files under `content/`.
 
