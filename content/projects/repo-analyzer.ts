@@ -120,8 +120,8 @@ export const repoAnalyzer: Project = {
     { label: "Privacy", value: "Fully local" },
   ],
   media: {
-    hero: "", // TODO
-    screenshots: [], // TODO
+    hero: "/images/work/repo-analyzer-graph.jpg",
+    screenshots: [],
     video: "https://youtu.be/DRNv6aYk8lQ",
   },
   accent: "#0c4243",
