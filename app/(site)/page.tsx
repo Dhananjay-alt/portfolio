@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { personSchema, websiteSchema } from "@/lib/structured-data";
 import { PageTransition } from "@/components/motion/page-transition";
 import { Hero } from "@/components/home/hero";
+import { HeroField } from "@/components/home/hero-field";
 import { SelectedWork } from "@/components/home/selected-work";
 import { Capabilities } from "@/components/home/capabilities";
 import { Journey } from "@/components/home/journey";
@@ -13,7 +14,10 @@ export default function HomePage() {
     <PageTransition>
       <div>
         <JsonLd data={[personSchema(), websiteSchema()]} />
-        <Hero />
+        <div className="hero-stage">
+          <HeroField />
+          <Hero />
+        </div>
         <SelectedWork />
         <Capabilities />
         <Journey />

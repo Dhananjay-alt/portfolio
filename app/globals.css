@@ -915,3 +915,94 @@ html.theme-vt::view-transition-new(root) {
 .fill-word {
   display: inline-block;
 }
+
+/* ── Hero: the name as the headline ────────────────────────────────────────
+   The section is a size container, so the name is sized to the content
+   width; "Dhananjay" is the widest line, and the
+   divisor (4.62, measured: 4.53em at weight 600) leaves slack for the glyphs' side bearings. */
+.hero {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+}
+
+/* The interactive dot field (components/home/hero-field.tsx) spans the full
+   width behind the hero and fades out at its top and bottom edges. */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+}
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 72%, transparent);
+}
+.hero-field[data-ready] {
+  opacity: 1;
+}
+.hero-lockup {
+  --name-size: calc(100cqi / 4.62);
+  position: relative;
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: var(--name-size);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+.hero-aside {
+  margin-top: 28px;
+  max-width: 34rem;
+}
+/* From 1280px the role and proof sit beside "Hire", bottom-aligned to it;
+   narrower, the "j" and "y" descenders would run into them, so they stack. */
+@media (min-width: 1280px) {
+  .hero-aside {
+    position: absolute;
+    left: calc(var(--name-size) * 1.72 + 48px);
+    bottom: calc(var(--name-size) * 0.1);
+    margin-top: 0;
+  }
+}
+
+.proof-ticker {
+  margin-top: 20px;
+}
+.proof-link {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 500;
+}
+.proof-rail {
+  display: block;
+  height: 1px;
+  margin-top: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+.proof-fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left center;
+  animation-name: proof-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.proof-ticker:hover .proof-fill,
+.proof-ticker:focus-within .proof-fill {
+  animation-play-state: paused;
+}
+@keyframes proof-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

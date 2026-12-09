@@ -1,45 +1,50 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { profile } from "@/content/profile";
 import { MagneticButton } from "@/components/motion/magnetic-button";
+import { ProofTicker, type Proof } from "@/components/home/proof-ticker";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
+/** Real, checkable facts. Each links to where it is shown in full. */
+const PROOF: Proof[] = [
+  { text: "Two pull requests merged into x402, the HTTP payments protocol.", href: "/open-source" },
+  { text: "ENS partner prize at ETHGlobal HackMoney, with Paygent.", href: "/work/paygent" },
+  { text: "Top contributor to Onleash: 26 merged pull requests.", href: "/work/onleash" },
+];
+
 /**
- * Headline, one line of subtext, two CTAs — nothing else above the
- * fold.
+ * The name, set as large as the page allows: "Dhananjay" runs edge to edge
+ * and "Hire" leaves room beside it for one sentence of role and one rotating
+ * line of proof. The CTAs sit beneath.
  *
- * The headline's two lines are masked in the server HTML and animated by CSS
- * (see `[data-intro]` in globals.css), so the reveal starts on first paint
- * and the largest element on the page never waits for JavaScript.
+ * The name's lines are masked in the server HTML and animated by CSS
+ * (`[data-intro]` in globals.css), so the reveal starts on first paint and
+ * the largest element never waits for JavaScript.
  */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="container-page flex flex-col pb-4 pt-12 md:min-h-[calc(100svh-var(--header-h))] md:justify-end md:pb-[clamp(40px,9vh,112px)] md:pt-16"
+      className="container-page hero flex flex-col pb-4 pt-10 md:pb-[clamp(48px,9vh,104px)] md:pt-[clamp(56px,11vh,128px)]"
     >
+      <div className="hero-lockup">
+        <h1 id="hero-heading" className="hero-name">
+          <span className="line-mask" data-intro="line" style={i(0)}>
+            <span>Dhananjay</span>
+          </span>{" "}
+          <span className="line-mask" data-intro="line" style={i(1)}>
+            <span>Hire</span>
+          </span>
+        </h1>
 
-      <h1 id="hero-heading" className="text-display">
-        <span className="line-mask" data-intro="line" style={i(0)}>
-          <span>Complete systems,</span>
-        </span>{" "}
-        <span className="line-mask" data-intro="line" style={i(1)}>
-          <span>shipped end to end.</span>
-        </span>
-      </h1>
-
-      <p data-intro="fade" style={i(1)} className="text-lead mt-8 max-w-[54ch] text-mute">
-        {profile.tagline}
-      </p>
-
-      <p data-intro="fade" style={i(1)} className="mt-4 max-w-[54ch] text-[length:var(--text-small)] text-mute">
-        Contributor to{" "}
-        <Link href="/open-source" className="text-ink underline decoration-[color:var(--field)] decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-[color:var(--ink)]">
-          x402
-        </Link>
-        , the open HTTP payments protocol, with two merged pull requests.
-      </p>
+        <div className="hero-aside" data-intro="fade" style={i(1)}>
+          <p className="text-lead text-mute">
+            Full-stack and Web3 engineer at IIT Roorkee. I build realtime apps, on-chain protocols
+            and AI developer tools, from the data model to the interface.
+          </p>
+          <ProofTicker items={PROOF} />
+        </div>
+      </div>
 
       <div data-intro="fade" style={i(2)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
         <MagneticButton>
