@@ -101,7 +101,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="toolbox-heading" className="rule grid-12 mt-[var(--section-y)] gap-y-8 pt-10">
+      <section id="toolbox" aria-labelledby="toolbox-heading" className="scroll-mt-24 rule grid-12 mt-[var(--section-y)] gap-y-8 pt-10">
         <div className="md:col-span-4">
           <SplitHeading id="toolbox-heading" className="text-h2">
             Stack

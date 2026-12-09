@@ -15,12 +15,12 @@ const ERAS = [
   {
     year: "2025",
     title: "Protocols & provenance",
-    body: "On-chain design with Solidity and Foundry, and ERC-721 provenance for luxury goods at ETHGlobal ETHOnline.",
+    body: "First contracts in Solidity and Foundry, then ERC-721 provenance for luxury goods at ETHGlobal ETHOnline.",
   },
   {
     year: "2026",
     title: "Multiplayer & agents",
-    body: "SyncSpace's CRDT workspace, Paygent's ENS prize at HackMoney, Onleash for agent access, and merged pull requests in x402.",
+    body: "SyncSpace's CRDT workspace and Paygent's ENS prize at HackMoney, then three hackathons in five weeks: AnonScope solo at ETHGlobal Mumbai, GhostCommits for Zcash and Onleash at Agentic Markets, alongside merged pull requests in x402.",
   },
 ];
 

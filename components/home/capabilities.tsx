@@ -39,7 +39,7 @@ const CAPABILITIES: Capability[] = [
     title: "Systems",
     body: "Parsers and data paths written with memory layout and concurrency in mind.",
     stack: "Rust, C++, WebAssembly",
-    href: "/skills",
+    href: "/about#toolbox",
     proof: "The stack",
     hue: "--hue-systems",
   },

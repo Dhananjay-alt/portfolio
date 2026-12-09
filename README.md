@@ -13,7 +13,7 @@ pnpm typecheck && pnpm lint && pnpm test
 
 | Path | What it holds |
 | --- | --- |
-| `app/(site)/` | Routes. Home, `/work`, `/work/[slug]`, `/about`, `/contact`, `/resume`, plus `/experience`, `/skills`, `/playground`, `/open-source` (linked from the footer). |
+| `app/(site)/` | Routes. Home, `/work`, `/work/[slug]`, `/about`, `/contact`, `/resume`, plus `/experience` and `/open-source` (linked from the footer). |
 | `components/home/` | The home sections: hero, selected work, capabilities, journey, philosophy. |
 | `components/work/` | Work list, project preview, case-study pieces. |
 | `components/motion/` | Motion primitives (see below). |

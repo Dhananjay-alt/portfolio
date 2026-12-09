@@ -41,13 +41,49 @@ export const experience: ExperienceEntry[] = [
     href: "/work/ghostcommits",
   },
   {
-    title: "Open-source contributor, x402",
-    org: "x402 Foundation",
+    title: "Open-source contributor: x402 and validator0x",
+    org: "x402 Foundation, validator0x",
     period: "Nov–Dec 2026",
     kind: "Project",
     description:
-      "Two merged pull requests in the open HTTP payments protocol: Go tests for the additive settlement enrichment policy, and Python tests for SVM instruction-layout edge cases.",
+      "Two merged pull requests in x402, the open HTTP payments protocol: Go tests for the additive settlement enrichment policy and Python tests for SVM instruction-layout edge cases. Four more in validator0x, a wallet-address validator on npm, including Keccak-256 without BigInt.",
     highlights: ["Go", "Python", "Solana (SVM)", "Payments"],
+  },
+  {
+    title: "Hexera: private x402 payments on Hedera",
+    org: "Personal project",
+    period: "Nov 2026",
+    kind: "Project",
+    description:
+      "A new x402 payment scheme where users deposit once and pay per request with blind-signed vouchers (RFC 9474), so the chain, the facilitator and the merchant each see a valid payment but not who paid for what. Ran end to end on Hedera testnet, with 18 tests covering replay, forgery and spending-cap attacks.",
+    highlights: ["TypeScript", "Hedera", "x402", "Blind signatures"],
+  },
+  {
+    title: "product-ad-video: launch videos made in code",
+    org: "Claude Code plugin",
+    period: "Nov 2026",
+    kind: "Project",
+    description:
+      "A Claude Code skill that makes product launch videos entirely from scripts: 3D product shots in Blender, motion graphics in Remotion, synthesized sound and AI voiceover. Used for the GhostCommits launch ads.",
+    highlights: ["Python", "Blender", "Remotion"],
+  },
+  {
+    title: "TEM-AI: a study companion for electron microscopy",
+    org: "Personal project",
+    period: "Oct 2026",
+    kind: "Project",
+    description:
+      "A live question-and-answer assistant for transmission electron microscopy that answers from the standard textbook and links the exact passage, with tutor, lab and exam modes and a diffraction simulator. Where my metallurgy degree and my engineering meet.",
+    highlights: ["TypeScript", "Gemini", "Supabase", "Retrieval"],
+  },
+  {
+    title: "YDID: a desktop day tracker",
+    org: "Personal project",
+    period: "Oct 2026",
+    kind: "Project",
+    description:
+      "A Windows desktop app that tracks how the day is spent and interrupts when it is slipping away: a Rust loop sampling every second, SQLite on disk and a React interface in Tauri v2.",
+    highlights: ["Rust", "Tauri v2", "React", "SQLite"],
   },
   {
     title: "Operations Team",
