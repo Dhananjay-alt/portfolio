@@ -8,7 +8,7 @@ colors:
   mute: "#5c5c5c"
   line: "#e5e5e5"
   field: "#8a8a8a"
-  signal-vermilion: "#b93a15"
+  signal-blue: "#0052ff"
   danger: "#a3271b"
   paper-dark: "#0f0f0f"
   surface-dark: "#191919"
@@ -16,7 +16,7 @@ colors:
   mute-dark: "#a0a0a0"
   line-dark: "#2a2a2a"
   field-dark: "#6f6f6f"
-  signal-vermilion-dark: "#ff7a4d"
+  signal-blue-dark: "#3d8bff"
   danger-dark: "#ff8a7a"
 typography:
   display:
@@ -131,7 +131,7 @@ rules, never from boxes, cards or shadows. Motion is part of the craft and held 
 restraint: it explains where something came from or where it went, and is removed when it doesn't.
 
 **Key Characteristics:**
-- Paper and ink, one accent used like a red pen.
+- Paper and ink, one accent used like a blue pen.
 - Hairline rules instead of containers; the grid does the grouping.
 - Serif for headings, sans for reading, mono for metadata.
 - Numbered sections (`01 — Work`) and tabular figures, like a spec.
@@ -143,7 +143,7 @@ A near-monochrome paper-and-ink palette with a single warm signal colour; dark m
 system with the lights off, not a different palette.
 
 ### Primary
-- **Signal Vermilion**: the only chromatic colour. Links that need emphasis, the active-nav
+- **Signal Blue**: the only chromatic colour. Links that need emphasis, the active-nav
   underline, focus rings, the first node of an architecture schematic, the prize badge dot, string
   tokens in code. Lightened in dark mode to keep 7:1.
 
@@ -161,7 +161,7 @@ system with the lights off, not a different palette.
 - **Danger**: form errors only.
 
 ### Named Rules
-**The Red Pen Rule.** Signal Vermilion covers well under 5% of any screen. It marks, it never
+**The Blue Pen Rule.** Signal Blue covers well under 5% of any screen. It marks, it never
 fills: no backgrounds, no large type, no gradients.
 
 **The No-Violet Rule.** No violet, lavender or lilac anywhere in the system's own design.
@@ -245,22 +245,22 @@ rotated or skewed shapes.
 ### Links
 - **Default:** inherits colour; a 1px underline draws in from the left on hover and retracts to the
   right on leave (250ms).
-- **Emphasis:** Signal Vermilion for the single most important link in a section.
+- **Emphasis:** Signal Blue for the single most important link in a section.
 - **Arrows:** none. Links and buttons are labelled by their words alone.
 
 ### Tags
 - **Style:** transparent background, 1px Rule Line border, 4px radius, Label type in Pencil Grey,
   4px × 8px padding. Never interactive.
-- **Prize badge:** a tag in Ink with an 8px Signal Vermilion dot.
+- **Prize badge:** a tag in Ink with an 8px Signal Blue dot.
 
 ### Inputs / Fields
 - **Style:** transparent on paper, 1px Field Edge border, 6px radius, 12px × 16px padding, Body type.
-- **Focus:** border turns Signal Vermilion plus the global 2px focus ring.
+- **Focus:** border turns Signal Blue plus the global 2px focus ring.
 - **Error:** Danger border and a Small message directly under the field.
 
 ### Navigation
 - **Header:** name left; Work, About, Writing and the theme toggle right; "Get in touch" the only
-  filled button. Small type. The active link carries a 1px vermilion underline that slides between
+  filled button. Small type. The active link carries a 1px blue underline that slides between
   items. Hides on scroll down, returns on scroll up.
 - **Mobile:** a "Menu" text control opens a full-width panel of Headline-sized links separated by
   rules.
@@ -286,12 +286,12 @@ ScrambleText pass (the scrambling copy is `aria-hidden`). No hue appears anywher
 
 ### Scroll-Filled Statement (signature)
 The Philosophy line fills word by word as it scrolls through the viewport: SplitText words scrubbed
-from 16% to full opacity by ScrollTrigger, with "data model." in Signal Vermilion. It is the only
+from 16% to full opacity by ScrollTrigger, with "data model." in Signal Blue. It is the only
 scroll-linked text on the site besides the Journey; under reduced motion or without JS it is solid.
 
 ### Architecture Schematic (signature)
 The project preview until real screenshots exist: the project's layers drawn as nodes on a hairline
-rail on Pressed Paper, the first node in Signal Vermilion. Replaced by `media.hero` when present.
+rail on Pressed Paper, the first node in Signal Blue. Replaced by `media.hero` when present.
 
 ## Do's and Don'ts
 
@@ -309,5 +309,5 @@ rail on Pressed Paper, the first node in Signal Vermilion. Replaced by `media.he
 - **Don't** introduce a second accent or any violet/lavender tone.
 - **Don't** add a type size between two steps of the scale, or one that breaks the 1.2 Rule.
 - **Don't** put spacing off the 4px base (no 6, 7, 10, 14 or 18px gaps).
-- **Don't** fill a background with Signal Vermilion or set large type in it.
+- **Don't** fill a background with Signal Blue or set large type in it.
 - **Don't** box content in cards; use rows on the grid.

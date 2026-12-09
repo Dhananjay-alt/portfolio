@@ -17,7 +17,7 @@
   --mute: #5c5c5c;
   --line: #e5e5e5;
   --field: #8a8a8a;
-  --accent: #b93a15;
+  --accent: #0052ff;
   --danger: #a3271b;
 
   /* Discipline hues (after GSAP's colour-coded tools): one per capability,
@@ -63,7 +63,7 @@
   --mute: #a0a0a0;
   --line: #2a2a2a;
   --field: #6f6f6f;
-  --accent: #ff7a4d;
+  --accent: #3d8bff;
   --danger: #ff8a7a;
 
   --hue-realtime: #9d95ff;
