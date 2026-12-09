@@ -6,7 +6,7 @@ export const siteConfig = {
   description:
     "Portfolio of Dhananjay, a full-stack & Web3 engineer shipping realtime apps, on-chain protocols, and AI-powered developer tools.",
   // TODO: set final production domain
-  url: "https://dhananjay.dev",
+  url: "https://www.dhananjayh.me",
   ogImage: "/og.png",
   // TODO: paste a Calendly link to enable the "Book a call" card on Contact.
   calendlyUrl: "",
