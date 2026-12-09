@@ -862,16 +862,6 @@ html.theme-vt::view-transition-new(root) {
   }
 }
 
-/* Reading mode (blog): strip the chrome. */
-.reading-mode .site-header,
-.reading-mode .site-footer,
-.reading-mode [data-reading-hide] {
-  display: none;
-}
-.reading-mode main {
-  padding-top: 0;
-}
-
 @media print {
   .site-header,
   .site-footer,

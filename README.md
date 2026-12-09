@@ -13,12 +13,12 @@ pnpm typecheck && pnpm lint && pnpm test
 
 | Path | What it holds |
 | --- | --- |
-| `app/(site)/` | Routes. Home, `/work`, `/work/[slug]`, `/about`, `/blog`, `/contact`, `/resume`, plus `/experience`, `/skills`, `/playground`, `/open-source` (linked from the footer). |
+| `app/(site)/` | Routes. Home, `/work`, `/work/[slug]`, `/about`, `/contact`, `/resume`, plus `/experience`, `/skills`, `/playground`, `/open-source` (linked from the footer). |
 | `components/home/` | The home sections: hero, selected work, capabilities, journey, philosophy. |
 | `components/work/` | Work list, project preview, case-study pieces. |
 | `components/motion/` | Motion primitives (see below). |
 | `components/site/` | Header, footer, theme toggle, cursor, shared bits. |
-| `content/` | Profile, projects, experience, skills, blog posts (MDX). |
+| `content/` | Profile, projects, experience, skills, contributions. |
 | `lib/motion.ts` | Motion tokens — the single source of truth. |
 | `app/globals.css` | Design tokens and every CSS-driven animation. |
 
@@ -127,8 +127,3 @@ never rotate, never bounce. If removing an animation loses nothing, remove it.
 That is all: `/work/<slug>`, its OG image, the sitemap entry, JSON-LD, the home and `/work`
 lists and the command palette are generated from the content file. Update the count in
 `tests/projects.test.ts`.
-
-## Adding a post
-
-Add `content/blog/<slug>.mdx` with `title`, `description`, `date` and `tags` front matter. It
-appears on `/blog` and in `/feed.xml`.

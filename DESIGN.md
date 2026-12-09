@@ -184,9 +184,9 @@ the mono carries metadata (years, tags, dates). No eyebrows, no section numbers.
 - **Headline 2** (600, 30px → 56px, 1.06): case-study chapters, About sections, project titles in
   the work list.
 - **Title** (600, 24px → 32px, 1.15): row titles (capabilities, decisions, architecture
-  layers, posts).
+  layers).
 - **Lead** (400, 18px → 20px, 1.5): the one paragraph that introduces a section. 46–56ch.
-- **Body** (400, 16px, 1.6): everything else. Long-form posts use 18px at 1.7.
+- **Body** (400, 16px, 1.6): everything else.
 - **Small** (400, 14px, 1.5): nav, buttons, meta values, code.
 - **Label** (400 mono, 12px, 0.06em, uppercase): section indices, years, tags, field names.
 

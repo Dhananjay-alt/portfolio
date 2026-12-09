@@ -10,19 +10,19 @@ import {
 import { projectSchema } from "@/types/project";
 
 describe("projects content", () => {
-  it("loads exactly the four featured projects", () => {
+  it("loads exactly the five featured projects", () => {
     const projects = getAllProjects();
-    expect(projects).toHaveLength(4);
+    expect(projects).toHaveLength(5);
     expect(getProjectSlugs()).toEqual(
-      expect.arrayContaining(["syncspace", "paygent", "luxauth", "repo-analyzer"]),
+      expect.arrayContaining(["onleash", "syncspace", "paygent", "luxauth", "repo-analyzer"]),
     );
   });
 
-  it("is sorted by priority with SyncSpace first", () => {
+  it("is sorted by priority with Onleash first", () => {
     const projects = getAllProjects();
     const priorities = projects.map((p) => p.priority);
     expect(priorities).toEqual([...priorities].sort((a, b) => a - b));
-    expect(projects[0].slug).toBe("syncspace");
+    expect(projects[0].slug).toBe("onleash");
   });
 
   it("every project passes the schema and has derived allTech", () => {
@@ -40,13 +40,13 @@ describe("projects content", () => {
   });
 
   it("all featured projects are marked featured", () => {
-    expect(getFeaturedProjects()).toHaveLength(4);
+    expect(getFeaturedProjects()).toHaveLength(5);
   });
 
   it("adjacent project wraps around", () => {
-    // repo-analyzer is last (priority 4) -> next wraps to syncspace
-    expect(getAdjacentProject("repo-analyzer").slug).toBe("syncspace");
-    expect(getAdjacentProject("syncspace").slug).toBe("paygent");
+    // repo-analyzer is last (priority 4) -> next wraps to onleash
+    expect(getAdjacentProject("repo-analyzer").slug).toBe("onleash");
+    expect(getAdjacentProject("onleash").slug).toBe("syncspace");
   });
 
   it("collects categories used across projects", () => {

@@ -3,11 +3,9 @@ import {
   personSchema,
   websiteSchema,
   projectSchema,
-  blogPostingSchema,
   breadcrumbSchema,
 } from "@/lib/structured-data";
 import { getProjectBySlug } from "@/lib/projects";
-import { getAllPosts } from "@/lib/blog";
 
 describe("structured data (JSON-LD)", () => {
   it("person schema has the right type and fields", () => {
@@ -29,14 +27,6 @@ describe("structured data (JSON-LD)", () => {
     expect(s.name).toBe("Paygent");
     expect(s.url).toMatch(/\/work\/paygent$/);
     expect(s.award).toMatch(/ENS/);
-  });
-
-  it("blog posting schema reflects the post", () => {
-    const post = getAllPosts()[0];
-    const s = blogPostingSchema(post);
-    expect(s["@type"]).toBe("BlogPosting");
-    expect(s.headline).toBe(post.title);
-    expect(s.url).toContain(`/blog/${post.slug}`);
   });
 
   it("breadcrumb schema numbers items in order", () => {

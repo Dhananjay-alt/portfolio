@@ -33,7 +33,7 @@ analysis instead of guesswork. Each project demonstrates that choice in a differ
 - Visitors arrive from a résumé, LinkedIn, GitHub, a hackathon page or a cold email.
 - Each project has a case study at `/work/[slug]` in the order problem → architecture → key
   decisions → result. `/projects/*` URLs redirect there.
-- Writing lives at `/blog` (MDX) with an RSS feed at `/feed.xml`. The FAQ lives on `/about`.
+- There is no blog. The FAQ lives on `/about`.
 - Contact: email (`dhananjay_h@mt.iitr.ac.in`), GitHub (`Dhananjay-alt`), LinkedIn, the `/contact`
   form, and `public/resume.pdf`.
 
@@ -69,7 +69,7 @@ analysis instead of guesswork. Each project demonstrates that choice in a differ
   Source: https://github.com/Dhananjay-alt/LuxuryAuth-nft
 - **Repo Analyzer** (GDSC IIT Roorkee, Open Summer of Code 2026) — Python dependency graph + AI
   summaries. Demo video: https://youtu.be/DRNv6aYk8lQ. **No public repo or live URL yet.**
-- Four blog posts in `content/blog/`, the résumé PDF, and the experience timeline in
+- The résumé PDF and the experience timeline in
   `content/experience.ts`.
 
 **Absent — do not fabricate:** project screenshots or video (previews are drawn architecture

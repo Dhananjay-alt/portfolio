@@ -2,7 +2,6 @@ import { siteConfig } from "@/config/site";
 import { profile } from "@/content/profile";
 import { socials } from "@/config/socials";
 import type { Project } from "@/types/project";
-import type { PostMeta } from "@/lib/blog";
 
 const url = siteConfig.url;
 
@@ -53,19 +52,6 @@ export function projectSchema(project: Project) {
     author: { "@type": "Person", name: profile.name },
     ...(project.links.github ? { codeRepository: project.links.github } : {}),
     ...(project.award ? { award: project.award.replace(/^🏆\s*/, "") } : {}),
-  };
-}
-
-export function blogPostingSchema(post: PostMeta) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    url: `${url}/blog/${post.slug}`,
-    keywords: post.tags.join(", "),
-    author: { "@type": "Person", name: profile.name },
   };
 }
 
