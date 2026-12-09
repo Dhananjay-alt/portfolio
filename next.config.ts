@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/projects/:slug", destination: "/work/:slug", permanent: true },
+      // The blog was removed; send old post links and the feed to the work.
+      { source: "/blog/:slug*", destination: "/work", permanent: true },
+      { source: "/feed.xml", destination: "/work", permanent: true },
     ];
   },
 };
