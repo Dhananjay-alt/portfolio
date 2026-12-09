@@ -2,38 +2,27 @@ import Link from "next/link";
 import { getWorkItems } from "@/lib/work";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
-import { WorkList } from "@/components/work/work-list";
-import { FeaturedWork } from "@/components/home/featured-work";
-
-/** Lead with the projects that have a real screen to show; the rest follow as rows. */
-const FEATURED = 4;
+import { WorkChapters } from "@/components/home/work-chapters";
 
 export function SelectedWork() {
-  const items = getWorkItems();
-  const featured = items.filter((item) => item.hero).slice(0, FEATURED);
-  const rest = items.filter((item) => !featured.includes(item));
   return (
-    <section id="work" aria-labelledby="work-heading" className="section-y">
+    <section id="work" aria-labelledby="work-heading" className="section-y relative">
       <div className="container-page">
-        <div className="grid-12 items-end gap-y-6">
-          <SplitHeading id="work-heading" className="text-h1 md:col-span-6">
+        <div className="work-intro">
+          <SplitHeading id="work-heading" className="text-h1">
             Selected work
           </SplitHeading>
-          <Reveal as="p" className="text-lead text-mute md:col-span-5 md:col-start-8">
-            Realtime collaboration, on-chain protocols and AI tooling — each shipped from data model
-            to interface.
+          <Reveal as="p" className="mt-5 text-lead text-mute">
+            Realtime collaboration, on-chain protocols and AI tooling. The graph is the real stack:
+            every node a tool, every line a project that shipped with it.
           </Reveal>
         </div>
 
         <div className="mt-[clamp(40px,6vw,80px)]">
-          <FeaturedWork items={featured} />
+          <WorkChapters items={getWorkItems()} />
         </div>
 
-        <div className="mt-[clamp(56px,8vw,112px)]">
-          <WorkList items={rest} />
-        </div>
-
-        <Reveal className="mt-8 flex justify-end">
+        <Reveal className="mt-8">
           <Link href="/work" className="tap link">
             All work
           </Link>

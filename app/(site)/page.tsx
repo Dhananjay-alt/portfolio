@@ -3,6 +3,9 @@ import { personSchema, websiteSchema } from "@/lib/structured-data";
 import { PageTransition } from "@/components/motion/page-transition";
 import { Hero } from "@/components/home/hero";
 import { HeroField } from "@/components/home/hero-field";
+import { GraphStage } from "@/components/home/graph/graph-stage";
+import { getWorkGraph } from "@/lib/work-graph";
+import { projects } from "@/content/projects";
 import { SelectedWork } from "@/components/home/selected-work";
 import { Capabilities } from "@/components/home/capabilities";
 import { Journey } from "@/components/home/journey";
@@ -14,6 +17,7 @@ export default function HomePage() {
     <PageTransition>
       <div>
         <JsonLd data={[personSchema(), websiteSchema()]} />
+        <GraphStage graph={getWorkGraph()} slugs={projects.map((p) => p.slug)} />
         <div className="hero-stage">
           <HeroField />
           <Hero />
