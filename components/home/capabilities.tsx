@@ -1,20 +1,15 @@
-import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
+import { CapabilityList, type Capability } from "@/components/home/capability-list";
 
-const CAPABILITIES: {
-  title: string;
-  body: string;
-  stack: string;
-  href: string;
-  proof: string;
-}[] = [
+const CAPABILITIES: Capability[] = [
   {
     title: "Realtime collaboration",
     body: "Concurrent editing without locks, presence that feels local, and untrusted code isolated in ephemeral sandboxes.",
     stack: "Yjs, Hocuspocus, Docker, Postgres RLS",
     href: "/work/syncspace",
     proof: "SyncSpace",
+    hue: "--hue-realtime",
   },
   {
     title: "Smart contracts",
@@ -22,6 +17,7 @@ const CAPABILITIES: {
     stack: "Solidity, Foundry, ERC-721, ENS, viem",
     href: "/work/paygent",
     proof: "Paygent",
+    hue: "--hue-contracts",
   },
   {
     title: "Code intelligence",
@@ -29,6 +25,7 @@ const CAPABILITIES: {
     stack: "FastAPI, NetworkX, Groq Llama 3.3",
     href: "/work/repo-analyzer",
     proof: "Repo Analyzer",
+    hue: "--hue-intel",
   },
   {
     title: "Product engineering",
@@ -36,6 +33,7 @@ const CAPABILITIES: {
     stack: "Next.js, React, TypeScript, Tailwind",
     href: "/work",
     proof: "All work",
+    hue: "--hue-product",
   },
   {
     title: "Systems",
@@ -43,10 +41,11 @@ const CAPABILITIES: {
     stack: "Rust, C++, WebAssembly",
     href: "/skills",
     proof: "The stack",
+    hue: "--hue-systems",
   },
 ];
 
-/** The five disciplines as a tight ruled list — no cards, no icons. */
+/** The five disciplines, each with its own hue — a ruled list, no cards, no icons. */
 export function Capabilities() {
   return (
     <section aria-labelledby="capabilities-heading" className="section-y rule">
@@ -61,25 +60,7 @@ export function Capabilities() {
           </Reveal>
         </div>
 
-        <ul className="mt-[clamp(40px,6vw,80px)] border-b border-line">
-          {CAPABILITIES.map((item, idx) => (
-            <Reveal
-              as="li"
-              key={item.title}
-              index={idx}
-              className="grid-12 items-baseline gap-y-3 border-t border-line py-7"
-            >
-              <h3 className="text-h3 md:col-span-5">{item.title}</h3>
-              <p className="md:col-span-4">{item.body}</p>
-              <div className="md:col-span-3 md:text-right">
-                <p className="label !normal-case !tracking-normal">{item.stack}</p>
-                <Link href={item.href} className="tap link mt-3 text-[length:var(--text-small)]">
-                  {item.proof}
-                </Link>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
+        <CapabilityList items={CAPABILITIES} />
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ export function Hero() {
 
       <p data-intro="fade" style={i(1)} className="mt-4 max-w-[54ch] text-[length:var(--text-small)] text-mute">
         Contributor to{" "}
-        <Link href="/open-source" className="link text-ink">
+        <Link href="/open-source" className="text-ink underline decoration-[color:var(--field)] decoration-1 underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-[color:var(--ink)]">
           x402
         </Link>
         , the open HTTP payments protocol, with two merged pull requests.

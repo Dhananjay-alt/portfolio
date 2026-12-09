@@ -48,9 +48,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   alternates: {
     canonical: "/",
-    types: {
-      "application/rss+xml": `${siteConfig.url}/feed.xml`,
-    },
   },
 };
 

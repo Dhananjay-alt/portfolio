@@ -69,9 +69,6 @@ export default function CommandPalette() {
           >
             Copy email address
           </Item>
-          <Item value="rss feed" onSelect={() => run(() => router.push("/feed.xml"))}>
-            RSS feed
-          </Item>
         </Group>
 
         <Group heading="Theme">

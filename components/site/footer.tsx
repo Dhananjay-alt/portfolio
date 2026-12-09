@@ -62,9 +62,6 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
-            <a href="/feed.xml" className="tap link hover:text-ink">
-              RSS
-            </a>
             <CommandPaletteButton className="tap link uppercase hover:text-ink" />
           </nav>
         </div>

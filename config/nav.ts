@@ -3,11 +3,10 @@ export type NavItem = {
   href: string;
 };
 
-/** The three destinations in the header. */
+/** The destinations in the header. */
 export const primaryNav: NavItem[] = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Writing", href: "/blog" },
 ];
 
 /** Routes that live in the footer rather than the header. */

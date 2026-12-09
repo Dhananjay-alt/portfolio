@@ -1,7 +1,7 @@
 /**
- * GSAP is only needed for two things — SplitText heading reveals and the
- * scroll-scrubbed Journey — so it never ships in the initial bundle. Callers
- * await `loadGsap()`; the three modules are fetched once and shared.
+ * GSAP drives the scroll-scrubbed moments (Journey, the Philosophy fill) and
+ * the capability title scramble, so it never ships in the initial bundle. Callers
+ * await `loadGsap()`; the modules are fetched once and shared.
  */
 
 type GsapBundle = {
@@ -19,8 +19,9 @@ export function loadGsap(): Promise<GsapBundle> {
     import("gsap"),
     import("gsap/ScrollTrigger"),
     import("gsap/SplitText"),
-  ]).then(([core, st, split]) => {
-    core.gsap.registerPlugin(st.ScrollTrigger, split.SplitText);
+    import("gsap/ScrambleTextPlugin"),
+  ]).then(([core, st, split, scramble]) => {
+    core.gsap.registerPlugin(st.ScrollTrigger, split.SplitText, scramble.ScrambleTextPlugin);
     loaded = { gsap: core.gsap, ScrollTrigger: st.ScrollTrigger, SplitText: split.SplitText };
     listeners.forEach((fn) => fn(loaded!));
     listeners.clear();

@@ -20,6 +20,14 @@
   --accent: #b93a15;
   --danger: #a3271b;
 
+  /* Discipline hues (after GSAP's colour-coded tools): one per capability,
+     used only in the "What I build" list. Each clears 4.5:1 on --paper. */
+  --hue-realtime: #5b4fd6;
+  --hue-contracts: #b54d00;
+  --hue-intel: #00728c;
+  --hue-product: #a8248f;
+  --hue-systems: #0a7d32;
+
   --page-max: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
   --header-h: 64px;
@@ -57,6 +65,12 @@
   --field: #6f6f6f;
   --accent: #ff7a4d;
   --danger: #ff8a7a;
+
+  --hue-realtime: #9d95ff;
+  --hue-contracts: #ff8709;
+  --hue-intel: #00bae2;
+  --hue-product: #fec5fb;
+  --hue-systems: #0ae448;
 
   color-scheme: dark;
 }
@@ -866,3 +880,48 @@ html.theme-vt::view-transition-new(root) {
   }
 }
 
+
+
+/* ── Capabilities: discipline hues ─────────────────────────────────────────
+   Each row owns a hue (--row-hue). On hover or keyboard focus the title takes
+   it and a hairline in the same hue draws across the row's top edge. */
+.cap-row {
+  position: relative;
+}
+.cap-row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--row-hue);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-medium) var(--ease-in-out);
+}
+.cap-title {
+  transition: color var(--dur-small) ease;
+}
+.cap-row:focus-within::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.cap-row:focus-within .cap-title {
+  color: var(--row-hue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cap-row:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .cap-row:hover .cap-title {
+    color: var(--row-hue);
+  }
+}
+
+/* ── Philosophy: scroll-filled statement ───────────────────────────────────
+   SplitText wraps each word; GSAP scrubs its opacity from faint to full as
+   the line scrolls through. Without JS or under reduced motion it is solid. */
+.fill-word {
+  display: inline-block;
+}

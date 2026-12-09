@@ -276,6 +276,19 @@ year at 7rem → 19rem fluid (Geist, tabular lining figures, 0.82 line height) w
 last digit rolls 4 → 5 → 6 with the scroll. It is a decorative, `aria-hidden` echo of the real
 year headings and is exempt from the type scale; nothing else may use it.
 
+### Discipline Hues (capabilities only)
+After GSAP's colour-coded tools (reference: `docs/references/gsap.DESIGN.md`), each of the five
+capabilities owns a hue: `--hue-realtime`, `--hue-contracts`, `--hue-intel`, `--hue-product`,
+`--hue-systems`. Light values clear 4.5:1 on paper; dark values are GSAP's own lilac, orange, blue,
+pink and green. A hue appears only on hover or focus of its row: the title takes it and a 1px rule
+in it draws across the row's top edge. With a mouse, the title also re-types through a 0.6s
+ScrambleText pass (the scrambling copy is `aria-hidden`). No hue appears anywhere else.
+
+### Scroll-Filled Statement (signature)
+The Philosophy line fills word by word as it scrolls through the viewport: SplitText words scrubbed
+from 16% to full opacity by ScrollTrigger, with "data model." in Signal Vermilion. It is the only
+scroll-linked text on the site besides the Journey; under reduced motion or without JS it is solid.
+
 ### Architecture Schematic (signature)
 The project preview until real screenshots exist: the project's layers drawn as nodes on a hairline
 rail on Pressed Paper, the first node in Signal Vermilion. Replaced by `media.hero` when present.
