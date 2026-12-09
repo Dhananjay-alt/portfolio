@@ -314,6 +314,7 @@ export function createScene(
   let raf = 0;
   let last = performance.now();
   let frameFn: (() => void) | null = null;
+  let rendered = false;
   const projGoal = new Float32Array(projects.length);
   const edgeGoal = new Float32Array(E);
   const toolGoal = new Float32Array(tools.length);
@@ -325,6 +326,10 @@ export function createScene(
     shared.uAccent.value.set(p.accent);
     shared.uPaper.value.set(p.paper);
     shared.uDark.value = p.dark ? 1 : 0;
+    // Bloom runs several full-screen passes: keep its resolution in check.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, p.dark ? 1.5 : 2));
+    shared.uPixel.value = renderer.getPixelRatio();
+    renderer.setSize(size.w, size.h, false);
     // Normal blending on paper; additive in the dark so light accumulates.
     const blend = p.dark ? THREE.AdditiveBlending : THREE.NormalBlending;
     packetMat.blending = blend;
@@ -412,9 +417,19 @@ export function createScene(
       edgeGeo.getAttribute("aHi").needsUpdate = true;
       packetGeo.getAttribute("aHi").needsUpdate = true;
     }
-    dirty = ease(toolHi, toolGoal, kFast);
-    if (dirty) toolGeo.getAttribute("aHi").needsUpdate = true;
+    const toolMoved = ease(toolHi, toolGoal, kFast);
+    if (toolMoved) toolGeo.getAttribute("aHi").needsUpdate = true;
+    dirty = dirty || toolMoved;
 
+    const still =
+      opts.reduced &&
+      !dirty &&
+      !edgeMoved &&
+      camPos.distanceToSquared(goalPos) < 1e-6 &&
+      Math.abs(strengthGoal - strength) < 1e-3 &&
+      pointerEased.distanceToSquared(pointer) < 1e-6;
+    if (still && rendered) return;
+    rendered = true;
     if (composer) composer.render();
     else renderer.render(scene, camera);
     frameFn?.();
@@ -433,11 +448,13 @@ export function createScene(
   const api: SceneApi = {
     setFocus(index) {
       focus = index;
+      rendered = false;
       updateGoals();
     },
     setHover(index) {
       if (hover === index) return;
       hover = index;
+      rendered = false;
       updateGoals();
     },
     setPointer(x, y) {
@@ -448,6 +465,7 @@ export function createScene(
     },
     setPalette(p) {
       applyPalette(p);
+      rendered = false;
     },
     setRunning(next) {
       if (next === running) return;
@@ -460,9 +478,10 @@ export function createScene(
     resize(width, height) {
       size.w = Math.max(1, width);
       size.h = Math.max(1, height);
-      viewShift = size.w >= 1100 ? 0.2 : 0.12;
+      viewShift = 0.22;
       renderer.setSize(size.w, size.h, false);
       composer?.setSize(size.w, size.h);
+      rendered = false;
       bloom?.setSize(size.w, size.h);
       applyView();
     },
@@ -512,6 +531,7 @@ export function createScene(
       [projMat, toolMat, edgeMat, packetMat].forEach((m) => m.dispose());
       projMesh.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 

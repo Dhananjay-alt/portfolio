@@ -76,6 +76,7 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
       return el;
     });
 
+    const widths = new WeakMap<HTMLElement, number>();
     const work = () => document.getElementById("work");
 
     function placeLabels() {
@@ -93,10 +94,16 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
           el.style.opacity = "0";
           return;
         }
-        if (el.textContent !== it.label) el.textContent = it.label;
-        el.toggleAttribute("data-lead", !!it.lead);
+        if (el.textContent !== it.label) {
+          el.textContent = it.label;
+          el.toggleAttribute("data-lead", !!it.lead);
+          widths.set(el, el.offsetWidth + 24); // measured once per label, not per frame
+        }
         el.style.opacity = "1";
-        el.style.transform = `translate3d(${Math.round(it.x)}px, ${Math.round(it.y)}px, 0)`;
+        // Keep labels on screen: one near the right edge flips to the left of its node.
+        const w = widths.get(el) ?? 0;
+        const x = it.x + w > layer!.clientWidth - 8 ? it.x - w : it.x;
+        el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(it.y)}px, 0)`;
       });
     }
 
