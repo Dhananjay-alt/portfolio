@@ -106,8 +106,10 @@ export const anonscope: Project = {
     { label: "Built", value: "Solo, in one hackathon weekend" },
   ],
   media: {
-    hero: "",
-    screenshots: [],
+    hero: "/images/work/anonscope-scoreboard.jpg",
+    screenshots: [
+      { src: "/images/work/anonscope-leak.jpg", alt: "AnonScope leak view: five wallets linked by shared exit IP without anonymization, compared against the same run through Nym" },
+    ],
   },
   accent: "#22304a",
 };

@@ -34,7 +34,7 @@ export function ProjectPreview({
           fill
           priority={priority}
           sizes={size === "lg" ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 768px) 360px, 100vw"}
-          className="object-cover"
+          className="object-cover object-top"
         />
       </div>
     );

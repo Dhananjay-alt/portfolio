@@ -91,8 +91,10 @@ export const paygent: Project = {
     { label: "Version", value: "Paygent V2" },
   ],
   media: {
-    hero: "", // TODO
-    screenshots: [], // TODO
+    hero: "",
+    screenshots: [
+      { src: "/images/work/paygent-flow.jpg", alt: "Paygent flow: an ENS name resolves the payment config, the PaymentManager holds deposits in a vault, and Chainlink Automation triggers scheduled payments to the merchant" },
+    ],
   },
   accent: "#421d24",
 };

@@ -113,8 +113,8 @@ text.insert(3, "s");`,
     { label: "Execution isolation", value: "Per-run container" },
   ],
   media: {
-    hero: "", // TODO: add hero image
-    screenshots: [], // TODO
+    hero: "/images/work/syncspace-home.jpg",
+    screenshots: [],
     video: "", // TODO
   },
   accent: "#714cb6",

@@ -102,8 +102,10 @@ export const ghostcommits: Project = {
     { label: "My part", value: "Frontend redesign and both launch ads" },
   ],
   media: {
-    hero: "",
-    screenshots: [],
+    hero: "/images/work/ghostcommits-discover.jpg",
+    screenshots: [
+      { src: "/images/work/ghostcommits-flow.jpg", alt: "GhostCommits flow: contribute, review and merge, then approve a shielded testnet reward" },
+    ],
   },
   accent: "#3a1414",
 };

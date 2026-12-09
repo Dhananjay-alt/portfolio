@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
@@ -142,6 +143,30 @@ export default async function CaseStudyPage({
           >
             <ProjectPreview project={toPreview(project)} size="lg" priority />
           </div>
+
+          {project.media.screenshots.length > 0 && (
+            <ul
+              className={`mt-5 grid gap-5 ${project.media.screenshots.length > 1 ? "md:grid-cols-2" : ""}`}
+            >
+              {project.media.screenshots.map((shot) => (
+                <li key={shot.src}>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface">
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      fill
+                      sizes={
+                        project.media.screenshots.length > 1
+                          ? "(min-width: 768px) 50vw, 100vw"
+                          : "(min-width: 1280px) 1200px, 100vw"
+                      }
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <CaseSection label="Problem" title="The problem">

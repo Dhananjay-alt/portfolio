@@ -1,6 +1,6 @@
 /* Minimal offline service worker: network-first for pages, cache-first for
    static assets, with an offline fallback. */
-const CACHE = "portfolio-v3";
+const CACHE = "portfolio-v4";
 const OFFLINE_URL = "/offline";
 const PRECACHE = ["/", OFFLINE_URL, "/icon-192.png"];
 

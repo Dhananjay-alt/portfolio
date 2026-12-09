@@ -90,7 +90,8 @@ export const projectSchema = z.object({
   metrics: z.array(metricSchema).optional(),
   media: z.object({
     hero: z.string().optional(),
-    screenshots: z.array(z.string()).default([]),
+    /** Extra screens shown under the case-study hero, cropped to 16:10. */
+    screenshots: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     video: z.string().optional(),
   }),
   accent: z.string().optional(),

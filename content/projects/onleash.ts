@@ -107,8 +107,11 @@ export const onleash: Project = {
     { label: "Commits", value: "95, the most on the repository" },
   ],
   media: {
-    hero: "",
-    screenshots: [],
+    hero: "/images/work/onleash-home.jpg",
+    screenshots: [
+      { src: "/images/work/onleash-evidence.jpg", alt: "Onleash evidence page: one qualified agent run on Sepolia, with its ENS name, ERC-8004 identity and governed account" },
+      { src: "/images/work/onleash-platform.jpg", alt: "Onleash agent platform: create an agent, approve scoped access, then run and review" },
+    ],
   },
   accent: "#1f3a2e",
 };
