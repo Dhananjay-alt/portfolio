@@ -1133,6 +1133,7 @@ html.theme-vt::view-transition-new(root) {
   will-change: transform;
 }
 .graph-label[data-lead] {
+  z-index: 1; /* the project's name always sits above its tools' labels */
   margin-left: 18px;
   font-family: inherit;
   font-size: 14px;

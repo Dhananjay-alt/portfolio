@@ -9,7 +9,7 @@ const loadFeatures = () => import("@/components/motion/motion-features").then((m
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       <LazyMotion features={loadFeatures} strict>
         <MotionConfig reducedMotion="user">
           <SmoothScroll />

@@ -52,10 +52,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" },
-  ],
+  // Dark is the default theme (providers/index.tsx), so the browser chrome matches it.
+  themeColor: "#0f0f0f",
 };
 
 /**

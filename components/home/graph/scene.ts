@@ -114,7 +114,8 @@ export function createScene(
         vec3 base = mix(mix(uInk, uField, recede * 0.75), uAccent, vFocus);
         // Light theme: a glossy ink bead, lit from top-left, with a paper
         // rim so it separates from the page. Dark theme: the rim glows.
-        vec3 light = base * (0.38 + 0.62 * diff) + vec3(spec) * 0.55 + uPaper * rim * 0.35;
+        // The accent keeps its saturation: lit less deeply than ink.
+        vec3 light = base * (mix(0.38, 0.72, vFocus) + mix(0.62, 0.38, vFocus) * diff) + vec3(spec) * 0.55 + uPaper * rim * 0.35;
         vec3 dark = base * (0.25 + 0.55 * diff) + vec3(spec) * 0.6 + base * rim * 1.8;
         vec3 lit = mix(light, dark, uDark);
         float a = depthFade(vZ) * mix(clamp(uStrength * 1.6, 0.0, 1.0), 1.0, vFocus) * (1.0 - recede * 0.45);
