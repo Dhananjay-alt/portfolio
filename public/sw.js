@@ -1,8 +1,8 @@
 /* Minimal offline service worker: network-first for pages, cache-first for
    static assets, with an offline fallback. */
-const CACHE = "portfolio-v1";
+const CACHE = "portfolio-v3";
 const OFFLINE_URL = "/offline";
-const PRECACHE = ["/", OFFLINE_URL, "/icon.svg"];
+const PRECACHE = ["/", OFFLINE_URL, "/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
