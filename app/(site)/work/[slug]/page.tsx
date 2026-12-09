@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { projectSchema, breadcrumbSchema } from "@/lib/structured-data";
 import { PageTransition, SharedElement } from "@/components/motion/page-transition";
 import { Reveal } from "@/components/motion/reveal";
+import { ArchitectureFlow } from "@/components/work/architecture-flow";
 import { CaseSection } from "@/components/work/case-section";
 import { CodeSample } from "@/components/work/code-sample";
 import { ProjectPreview } from "@/components/work/project-preview";
@@ -183,19 +184,7 @@ export default async function CaseStudyPage({
             {project.approach}
           </Reveal>
 
-          <ol className="mt-12 border-b border-line">
-            {project.architecture.map((step, idx) => (
-              <Reveal
-                as="li"
-                key={step.layer}
-                index={idx}
-                className="grid gap-x-5 border-t border-line py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
-              >
-                <h3 className="text-h3">{step.layer}</h3>
-                <p className="mt-2 text-mute md:mt-0">{step.detail}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <ArchitectureFlow steps={project.architecture} />
 
           {project.code && (
             <Reveal className="mt-12">

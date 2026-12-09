@@ -1006,3 +1006,76 @@ html.theme-vt::view-transition-new(root) {
     transform: scaleX(1);
   }
 }
+
+/* Architecture as a request path (components/work/architecture-flow.tsx).
+   Static: hairline rail, hollow nodes, plain list. Live: the rail fills
+   layer by layer and each node lights as the request reaches it. */
+.arch-node {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.55em;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--ease-out);
+}
+.arch-rail {
+  position: relative;
+  flex: 1;
+  width: 1px;
+  margin-top: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.arch-rail--end {
+  background: transparent;
+}
+.arch-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: top center;
+}
+.arch-fill--run {
+  animation-name: arch-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.arch-flow[data-held] .arch-fill--run,
+.arch-flow[data-live]:hover .arch-fill--run,
+.arch-flow[data-live]:focus-within .arch-fill--run {
+  animation-play-state: paused;
+}
+@keyframes arch-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.arch-detail {
+  color: var(--mute);
+  transition: color 200ms ease;
+}
+.arch-flow[data-live] .arch-layer {
+  color: var(--mute);
+  transition: color 200ms ease;
+}
+.arch-step[data-reached] .arch-node {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.arch-step[data-current] .arch-node {
+  transform: scale(1.35);
+}
+.arch-flow[data-live] .arch-step[data-reached] .arch-layer,
+.arch-flow[data-live] .arch-layer:hover {
+  color: var(--ink);
+}
+.arch-step[data-current] .arch-detail {
+  color: var(--ink);
+}
