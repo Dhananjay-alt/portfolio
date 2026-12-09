@@ -3,8 +3,15 @@ import { getWorkItems } from "@/lib/work";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitHeading } from "@/components/motion/split-heading";
 import { WorkList } from "@/components/work/work-list";
+import { FeaturedWork } from "@/components/home/featured-work";
+
+/** Lead with the projects that have a real screen to show; the rest follow as rows. */
+const FEATURED = 4;
 
 export function SelectedWork() {
+  const items = getWorkItems();
+  const featured = items.filter((item) => item.hero).slice(0, FEATURED);
+  const rest = items.filter((item) => !featured.includes(item));
   return (
     <section id="work" aria-labelledby="work-heading" className="section-y">
       <div className="container-page">
@@ -19,7 +26,11 @@ export function SelectedWork() {
         </div>
 
         <div className="mt-[clamp(40px,6vw,80px)]">
-          <WorkList items={getWorkItems()} />
+          <FeaturedWork items={featured} />
+        </div>
+
+        <div className="mt-[clamp(56px,8vw,112px)]">
+          <WorkList items={rest} />
         </div>
 
         <Reveal className="mt-8 flex justify-end">
