@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import type { WorkGraph } from "@/lib/work-graph";
 import type { Palette, SceneApi } from "./scene";
 
-/** Desktop-class screens only; phones keep the light 2D dot field. */
+/** Desktop-class screens get the full graph; smaller ones a compact hero-only version. */
 export const GRAPH_QUERY = "(min-width: 900px) and (min-height: 600px)";
 
 export const FOCUS_EVENT = "graph:focus";
@@ -45,8 +45,8 @@ function webglOk() {
  *   light in the accent and the tools are labelled.
  * - Past the work section the stage fades out and stops rendering.
  *
- * Not mounted (and the dot field shown instead) under 900px, without WebGL2
- * or with Save-Data on.
+ * Under 900px it runs compact (hero only, see `compact`). Not mounted, and
+ * the dot field shown instead, without WebGL2 or with Save-Data on.
  */
 export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[] }) {
   const router = useRouter();
@@ -60,8 +60,11 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
     const layer = labelsRef.current;
     if (!wrap || !canvas || !layer) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!window.matchMedia(GRAPH_QUERY).matches || conn?.saveData || !webglOk()) return;
+    if (conn?.saveData || !webglOk()) return;
 
+    // Phones and small windows: the graph sits behind the hero only, centred and
+    // further back, with no labels or picking; a sideways swipe spins it.
+    const compact = !window.matchMedia(GRAPH_QUERY).matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let api: SceneApi | null = null;
     let disposed = false;
@@ -112,6 +115,21 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
     }
 
     function onScroll() {
+      if (compact) {
+        // Fade out as the hero leaves; the work list below is plain cards.
+        const hero = document.querySelector(".hero-stage");
+        if (!hero) return;
+        const vh = window.innerHeight;
+        const bottom = hero.getBoundingClientRect().bottom;
+        const out = Math.min(Math.max((bottom - vh * 0.15) / (vh * 0.45), 0), 1);
+        wrap!.style.opacity = String(out);
+        const nowOn = out > 0.01;
+        if (nowOn !== onStage) {
+          onStage = nowOn;
+          api?.setRunning(onStage && !document.hidden);
+        }
+        return;
+      }
       const w = work();
       if (!w) return;
       const vh = window.innerHeight;
@@ -161,6 +179,28 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
       }
     }
 
+    // Touch: a mostly-horizontal swipe throws the graph round. Listeners are
+    // passive, so vertical scrolling is never blocked.
+    let touch: { x: number; y: number; t: number } | null = null;
+    function onTouchStart(e: TouchEvent) {
+      if (e.touches.length !== 1 || !onStage) return (touch = null), undefined;
+      const t = e.touches[0];
+      touch = { x: t.clientX, y: t.clientY, t: performance.now() };
+    }
+    function onTouchMove(e: TouchEvent) {
+      if (!touch || !api) return;
+      const t = e.touches[0];
+      const now = performance.now();
+      const dx = t.clientX - touch.x;
+      const dy = t.clientY - touch.y;
+      const dt = Math.max(now - touch.t, 8);
+      if (Math.abs(dx) > Math.abs(dy) * 1.2) api.nudge((dx / dt) * 1000 * 0.008);
+      touch = { x: t.clientX, y: t.clientY, t: now };
+    }
+    function onTouchEnd() {
+      touch = null;
+    }
+
     function onVisibility() {
       api?.setRunning(onStage && !document.hidden);
     }
@@ -171,18 +211,25 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
     import("./scene")
       .then(({ createScene }) => {
         if (disposed) return;
-        api = createScene(canvas, graph, readPalette(), { reduced });
-        api.onFrame(placeLabels);
+        api = createScene(canvas, graph, readPalette(), { reduced, compact });
+        if (compact) api.setStrength(0.8);
+        else api.onFrame(placeLabels);
         measure();
         onScroll();
-        document.documentElement.setAttribute("data-graph", "");
+        document.documentElement.setAttribute("data-graph", compact ? "compact" : "full");
         wrap.setAttribute("data-ready", "");
         resize.observe(wrap);
         themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
         window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("pointermove", onPointer, { passive: true });
-        window.addEventListener("click", onClick);
-        window.addEventListener(FOCUS_EVENT, onFocus);
+        if (compact) {
+          window.addEventListener("touchstart", onTouchStart, { passive: true });
+          window.addEventListener("touchmove", onTouchMove, { passive: true });
+          window.addEventListener("touchend", onTouchEnd, { passive: true });
+        } else {
+          window.addEventListener("pointermove", onPointer, { passive: true });
+          window.addEventListener("click", onClick);
+          window.addEventListener(FOCUS_EVENT, onFocus);
+        }
         document.addEventListener("visibilitychange", onVisibility);
       })
       .catch(() => {});
@@ -192,6 +239,9 @@ export function GraphStage({ graph, slugs }: { graph: WorkGraph; slugs: string[]
       resize.disconnect();
       themeObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("click", onClick);
       window.removeEventListener(FOCUS_EVENT, onFocus);

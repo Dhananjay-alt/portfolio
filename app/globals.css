@@ -1200,6 +1200,19 @@ html[data-graph-hover] body {
   }
 }
 
+.work-graph-note {
+  display: none;
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  html[data-graph="full"] .work-graph-note {
+    display: inline;
+  }
+}
+/* Compact graph (phones): an even wash keeps the centred hero text legible. */
+html[data-graph="compact"] .graph-veil {
+  background: color-mix(in oklab, var(--paper) 30%, transparent);
+}
+
 /* Over the graph, the hero's small type gets a paper halo. */
 html[data-graph] .hero-aside {
   text-shadow:

@@ -26,6 +26,8 @@ export type SceneApi = {
   setFocus(index: number | null): void;
   setHover(index: number | null): void;
   setPointer(x: number, y: number): void;
+  /** Set the graph spinning (radians per second), e.g. from a swipe. */
+  nudge(velocity: number): void;
   setStrength(value: number): void;
   setPalette(p: Palette): void;
   setRunning(running: boolean): void;
@@ -53,7 +55,7 @@ export function createScene(
   canvas: HTMLCanvasElement,
   graph: WorkGraph,
   palette: Palette,
-  opts: { reduced: boolean },
+  opts: { reduced: boolean; compact?: boolean },
 ): SceneApi {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -300,7 +302,9 @@ export function createScene(
   const size = { w: 1, h: 1 };
   const pointer = new THREE.Vector2();
   const pointerEased = new THREE.Vector2();
-  const camPos = new THREE.Vector3(0, 0, 17.5);
+  // Compact (phones): further back and centred, an atmosphere behind the hero.
+  const overviewZ = opts.compact ? 24 : 17.5;
+  const camPos = new THREE.Vector3(0, 0, overviewZ);
   const camLook = new THREE.Vector3();
   const goalPos = new THREE.Vector3();
   const goalLook = new THREE.Vector3();
@@ -310,6 +314,7 @@ export function createScene(
   let strength = 0.5;
   let strengthGoal = 0.5;
   let spin = 0;
+  let spinVel = 0;
   let viewShift = 0.2;
   let running = true;
   let raf = 0;
@@ -327,8 +332,8 @@ export function createScene(
     shared.uAccent.value.set(p.accent);
     shared.uPaper.value.set(p.paper);
     shared.uDark.value = p.dark ? 1 : 0;
-    // Bloom runs several full-screen passes: keep its resolution in check.
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, p.dark ? 1.5 : 2));
+    // Bloom runs several full-screen passes, so its buffer is kept smaller (smaller still on phones).
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, p.dark ? (opts.compact ? 1.25 : 1.5) : opts.compact ? 1.5 : 2));
     shared.uPixel.value = renderer.getPixelRatio();
     renderer.setSize(size.w, size.h, false);
     // Normal blending on paper; additive in the dark so light accumulates.
@@ -389,12 +394,16 @@ export function createScene(
 
     // Overview: slow turn plus pointer tilt. Focus: the turn holds still.
     if (focus === null && !opts.reduced) spin += dt * 0.06;
+    // A finger swipe throws the graph round; it coasts to a stop.
+    spin += spinVel * dt;
+    spinVel *= Math.exp(-dt * 2.5);
+    if (Math.abs(spinVel) < 1e-3) spinVel = 0;
     world.rotation.y = spin + pointerEased.x * 0.35;
     world.rotation.x = -pointerEased.y * 0.22;
 
     if (focus === null) {
       goalLook.set(0, 0, 0);
-      goalPos.set(0, 0.4, 17.5);
+      goalPos.set(0, 0.4, overviewZ);
     } else {
       worldOf(focus, goalLook);
       tmp.set(pointerEased.x * 1.6, 1.0 + pointerEased.y * 0.9, 11.5);
@@ -424,6 +433,7 @@ export function createScene(
 
     const still =
       opts.reduced &&
+      spinVel === 0 &&
       !dirty &&
       !edgeMoved &&
       camPos.distanceToSquared(goalPos) < 1e-6 &&
@@ -458,6 +468,10 @@ export function createScene(
       rendered = false;
       updateGoals();
     },
+    nudge(velocity) {
+      spinVel = Math.max(-4, Math.min(4, velocity));
+      rendered = false;
+    },
     setPointer(x, y) {
       pointer.set(x, y);
     },
@@ -479,7 +493,7 @@ export function createScene(
     resize(width, height) {
       size.w = Math.max(1, width);
       size.h = Math.max(1, height);
-      viewShift = 0.22;
+      viewShift = opts.compact ? 0 : 0.22;
       renderer.setSize(size.w, size.h, false);
       composer?.setSize(size.w, size.h);
       rendered = false;

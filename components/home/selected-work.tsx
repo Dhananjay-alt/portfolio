@@ -13,8 +13,13 @@ export function SelectedWork() {
             Selected work
           </SplitHeading>
           <Reveal as="p" className="mt-5 text-lead text-mute">
-            Realtime collaboration, on-chain protocols and AI tooling. The graph is the real stack:
-            every node a tool, every line a project that shipped with it.
+            Realtime collaboration, on-chain protocols and AI tooling.
+            {/* Only true where the full graph sits beside this list (globals.css). */}
+            <span className="work-graph-note">
+              {" "}
+              The graph is the real stack: every node a tool, every line a project that shipped
+              with it.
+            </span>
           </Reveal>
         </div>
 
